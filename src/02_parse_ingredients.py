@@ -1,15 +1,7 @@
 """
-02_parse_ingredients.py
-
-Purpose: turn the ingredient text into clean lists and a 0/1 feature matrix.
-Reads:   data/processed/products_clean.csv
-Writes:  data/processed/ingredient_lists.csv, data/processed/ingredient_matrix.csv
-Supports: feature engineering (complex aspect)
-
-List-picking rule: the raw column is a Python list written as a string. When it
-has several elements (labels, marketing text, per-variant lists), we keep the
-LONGEST element, since the real ingredient list is almost always the longest
-piece of text. Labels ending in ':' are ignored.
+Turns the ingredient text into clean lists and a 0/1 feature matrix.
+Some products have extra labels or marketing text in this column, so we keep
+the longest piece, which is almost always the real ingredient list.
 """
 import ast
 import re
@@ -30,7 +22,7 @@ WATER_WORDS = {"water", "aqua", "eau", "agua"}
 
 
 def pick_list(raw):
-    """Parse the raw string into a list and return the single text to use."""
+    """Parsing the raw string into a list and return the single text to use."""
     try:
         parts = ast.literal_eval(raw)
     except (ValueError, SyntaxError):
@@ -42,14 +34,16 @@ def pick_list(raw):
 
 
 def split_outside_parens(text):
-    """Split text on commas that are not inside parentheses."""
+    """Splitting text on commas that are not inside parentheses or numbers."""
     items, depth, cur = [], 0, []
-    for ch in text:
+    for pos, ch in enumerate(text):
+        # 1,2-hexanediol is one ingredient, not two
+        in_number = re.match(r"\d,\d", text[max(pos - 1, 0):pos + 2])
         if ch == "(":
             depth += 1
         elif ch == ")":
             depth = max(depth - 1, 0)
-        if ch == "," and depth == 0:
+        if ch == "," and depth == 0 and not in_number:
             items.append("".join(cur))
             cur = []
         else:
@@ -79,7 +73,7 @@ def parse(raw):
 
 
 def main():
-    """Parse every product, build the 0/1 matrix, print checks."""
+    """Parse every product, building the 0/1 matrix"""
     df = pd.read_csv(IN)
     df["ingredient_list"] = df["ingredients"].apply(parse)
     df["n_ingredients"] = df["ingredient_list"].apply(len)

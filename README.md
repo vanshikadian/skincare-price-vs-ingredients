@@ -48,6 +48,7 @@ python src/09_premium_bootstrap.py
 python src/10_model_comparison.py
 python src/11_pca.py
 python src/12_brand_premium.py
+python src/13_premium_by_category.py
 ```
 
 The csv outputs land in `results/` and the figures land in `figures/`.
@@ -64,6 +65,8 @@ The csv outputs land in `results/` and the figures land in `figures/`.
   runs a Monte Carlo on the pairs.
 - `10` compares OLS, ridge and gradient boosting and builds the brand ladder.
 - `11` runs PCA on the ingredient matrix.
+- `12` ranks the brands by their average premium.
+- `13` checks if a bigger premium goes with a higher rating in each category.
 
 ## What we found
 
