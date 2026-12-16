@@ -54,9 +54,10 @@ def main():
               "+ Brand": np.column_stack([cat, size, ing, brand])}
     ladder = []
     print("\nBRAND LADDER (test R2 for log price)")
+    # using ridge here, plain OLS blows up on the sparse collinear brand dummies
     for name, block in blocks.items():
         xtr, xte, ytr2, yte2 = train_test_split(block, y, test_size=0.2, random_state=SEED)
-        m = LinearRegression().fit(xtr, ytr2)
+        m = RidgeCV(alphas=np.logspace(-2, 3, 20)).fit(xtr, ytr2)
         r2_te = r2_score(yte2, m.predict(xte))
         ladder.append({"rung": name, "n_features": block.shape[1], "test_r2": r2_te})
         print(f"  {name:16s} ({block.shape[1]:4d} features)  test R2={r2_te:.3f}")
