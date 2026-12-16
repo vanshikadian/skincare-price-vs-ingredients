@@ -47,6 +47,7 @@ python src/08_hypothesis_tests.py
 python src/09_premium_bootstrap.py
 python src/10_model_comparison.py
 python src/11_pca.py
+python src/12_brand_premium.py
 ```
 
 The csv outputs land in `results/` and the figures land in `figures/`.

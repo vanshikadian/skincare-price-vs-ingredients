@@ -51,7 +51,8 @@ def tier_test(df):
 
 def build_pairs(df):
     """finding look alike pairs in one category with a real price gap"""
-    out = []
+    # collecting every candidate pair first
+    cand = []
     for _, g in df.groupby("secondary_category"):
         for i, j in combinations(g.index, 2):
             pa, pb = g.at[i, "ppo"], g.at[j, "ppo"]
@@ -65,7 +66,7 @@ def build_pairs(df):
                 continue
             # putting the pricier one per ounce first
             hi, lo = (i, j) if pa >= pb else (j, i)
-            out.append({
+            cand.append({
                 "id_expensive": g.at[hi, "product_id"], "id_cheap": g.at[lo, "product_id"],
                 "brand_expensive": g.at[hi, "brand_name"], "brand_cheap": g.at[lo, "brand_name"],
                 "rating_expensive": g.at[hi, "rating"], "rating_cheap": g.at[lo, "rating"],
@@ -73,6 +74,18 @@ def build_pairs(df):
                 "jaccard": s, "price_ratio": ratio,
                 "same_brand": g.at[hi, "brand_name"] == g.at[lo, "brand_name"],
             })
+
+    # keeping the pairs independent, each product shows up once
+    # going tightest match first so we keep the best look alikes
+    cand.sort(key=lambda d: d["jaccard"], reverse=True)
+    used = set()
+    out = []
+    for d in cand:
+        if d["id_expensive"] in used or d["id_cheap"] in used:
+            continue
+        used.add(d["id_expensive"])
+        used.add(d["id_cheap"])
+        out.append(d)
     return pd.DataFrame(out)
 
 
