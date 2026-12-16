@@ -1,13 +1,4 @@
-"""
-07_describe_styled.py
-
-Purpose: the four-panel descriptive figure, restyled in the slide deck's colors
-         and sized for a 16:9 slide.
-Reads:   data/processed/products_clean.csv, results/tier_ci.csv
-Writes:  figures/fig_descriptive_slides.png
-Note:    same content as 03_describe.py, colors and sizing changed for the
-         presentation. Kept as a separate file so 03 stays the paper version.
-"""
+# 07 - making the slide version of the descriptive figure, same content as 03
 from pathlib import Path
 
 import matplotlib
@@ -19,7 +10,7 @@ CREAM = "#FFFBEC"
 GREEN = "#C0DB41"
 INK = "#2B2B2B"
 
-# Bigger text so the panels stay readable from the back of the room.
+# using bigger text so it reads from the back of the room
 plt.rcParams.update({
     "font.size": 14,
     "axes.titlesize": 17,
@@ -37,7 +28,7 @@ tab = pd.read_csv(ROOT / "results" / "tier_ci.csv")
 
 r = df["log_price"].corr(df["rating"])
 
-# 16:9-ish canvas so the figure fills the slide instead of leaving side margins.
+# same four panels as 03, just bigger and in the slide colors
 fig, ax = plt.subplots(2, 2, figsize=(15, 8.4), facecolor=CREAM)
 
 ax[0, 0].hist(df["price_usd"], bins=40, color=GREEN, edgecolor=INK, linewidth=0.5)
@@ -61,6 +52,7 @@ ax[1, 1].set_xticks(range(len(tab)), tab["tier"])
 ax[1, 1].set(title="Mean rating by price quartile, 95% CI",
              xlabel="Price tier", ylabel="Mean rating (stars)")
 
+# styling every panel the same way
 for a in ax.flat:
     a.set_facecolor(CREAM)
     a.tick_params(colors=INK)
