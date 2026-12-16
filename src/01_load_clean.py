@@ -25,6 +25,10 @@ def size_to_oz(text):
     """
     if not isinstance(text, str):
         return np.nan
+    # Multipacks like 2x1.7 oz count as the full amount and not one unit
+    mult = re.search(r"(\d+)\s*[xX]\s*(\d+(?:\.\d+)?)\s*oz", text, flags=re.I)
+    if mult:
+        return float(mult.group(1)) * float(mult.group(2))
     oz = re.search(r"(\d+(?:\.\d+)?)\s*oz", text, flags=re.I)
     if oz:
         return float(oz.group(1))
