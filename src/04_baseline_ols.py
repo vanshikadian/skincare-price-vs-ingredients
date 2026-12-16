@@ -1,13 +1,6 @@
 """
-04_baseline_ols.py
-
-Purpose: hand-built OLS for log price, and the first rungs of the R-squared ladder.
-Reads:   data/processed/products_clean.csv, data/processed/ingredient_matrix.csv
-Writes:  results/ladder.csv, figures/fig_ladder.png
-Supports: regression with categorical variables, hand-created model (complex aspect)
-
-All rungs use the same products (those with a known size) and the same
-train/test split, so the R-squared values are comparable. Brand comes later.
+Builds OLS by hand for log price and checks it against sklearn. Then adds
+features one group at a time, on the same train/test split, to compare R-squared.
 """
 from pathlib import Path
 

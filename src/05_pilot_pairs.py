@@ -1,18 +1,6 @@
 """
-05_pilot_pairs.py
-
-Purpose: count how many near-identical-ingredient product pairs exist, to check
-the placebo test is feasible before building it.
-Reads:   data/processed/products_clean.csv, data/processed/ingredient_lists.csv
-Writes:  results/pair_counts.csv
-Supports: hypothesis tests, Monte Carlo (later)
-
-Price is compared PER OUNCE so a pair is not "different" just because one
-product is bigger. Pairs are reported overall and for different brands only
-(same-brand pairs are mostly size variants of one formula).
-
-A product can sit in many pairs, so pairs are not independent. For the real
-test we will either keep one pair per product or resample by brand.
+Counts product pairs with similar ingredients but different prices, to see if
+a matched pair test is possible. Price is per ounce so size does not matter.
 """
 from itertools import combinations
 from pathlib import Path

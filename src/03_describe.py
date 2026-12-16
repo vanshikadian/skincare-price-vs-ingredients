@@ -1,14 +1,6 @@
 """
-03_describe.py
-
-Purpose: describe price, rating and review counts. First figures for the paper.
-Reads:   data/processed/products_clean.csv
-Writes:  figures/fig_descriptive.png, results/tier_ci.csv
-Supports: confidence intervals and hypothesis tests (lecture Oct 19)
-
-We model LOG price: raw price is heavily right-skewed ($3 to $449), while log
-price is roughly symmetric and makes errors proportional (a $5 miss matters
-more on a $20 product than on a $200 one).
+Describes price and rating, and compares mean rating across price tiers.
+We use log price because raw price is very right-skewed ($3 to $449).
 """
 from pathlib import Path
 

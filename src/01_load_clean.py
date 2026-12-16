@@ -1,10 +1,6 @@
 """
-01_load_clean.py
-
-Purpose: load the Sephora product file and keep usable skincare products.
-Reads:   data/raw/product_info.csv
-Writes:  data/processed/products_clean.csv
-Supports: data prep; feature engineering (log price, size in ounces)
+Loads the Sephora product file and keeps the usable skincare products.
+Gift sets, minis and rows missing price, ingredients or rating are dropped.
 """
 import re
 from pathlib import Path
