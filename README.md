@@ -72,11 +72,10 @@ The csv outputs land in `results/` and the figures land in `figures/`.
 
 - The priciest quartile rates about 0.09 stars above the cheapest, which is small
   but real.
-- But when we match up products that have almost the same ingredients, the pricier
-  one doesn't actually rate any higher.
-- Ingredients, size and category explain about 47% of the log price. Once we add
-  brand the model jumps from about 0.34 to about 0.78, so brand is carrying most
-  of the price.
+- But when we match up products that share at least half their ingredients, the
+  pricier one doesn't actually rate any higher.
+- Ingredients, size and category get a test R2 of about 0.34 for log price. Once we
+  add brand the model jumps to about 0.78, so brand is carrying most of the price.
 - Gradient boosting did a bit better than OLS and ridge on the held out data.
 
 So basically a lot of what you pay for is the brand and not better ingredients or
